@@ -1,68 +1,68 @@
-# АвтоРейт — Спринт 4. Автоматизація
+# АвтоРейт — Спринт 4: автоматизація JUnit 5 і Selenium WebDriver
 
-Команда B (`autorate_QA`), продукт П5. Demo: https://buggy.justtestit.org/.
-Модуль `autorate-module` v1.0.0, пакет `ua.kpi.tzyapz.autorate`.
-Джерело очікуваних результатів — [SRS 1.1, розділ 5](../sprint2/SRS-1.1.md).
+Команда B: каталог і рейтинг автомобілів. [Репозиторій](https://github.com/vadymsok/autorate_QA), [трекер](https://github.com/vadymsok/autorate_QA/issues). База — SRS 1.1, модуль v1.0.0, оригінальні `src/main` і `pom.xml` без змін.
 
-## Склад команди
+| Учасник | Роль | Тест-клас | Unit-методи |
+|---|---|---|---:|
+| Дмитро Томашук | Test Lead | RatingAggregatorTest | 6 |
+| Арсен Тарасюк | Test Analyst | VoteValidatorTest | 6 |
+| Артем Литвиненко | Test Engineer | AutorateLytvynenkoTest, AutorateUiTest | 5 |
+| Вадим Соколов | Scrum Master | ModelSearchTest | 5 |
 
-| Учасник | Роль | Артефакт / зона відповідальності |
-|---|---|---|
-| Дмитро Томашук | Test Lead | RatingAggregatorTest, план покриття, README, протокол запуску, демо |
-| Арсен Тарасюк | Test Analyst | VoteValidatorTest, матриця покриття, UI-сценарії (очікуються в наданому зрізі) |
-| Артем Литвиненко | Test Engineer | AutorateLytvynenkoTest, AutorateUiTest, Selenium IDE, інфраструктура |
-| Вадим Соколов | Scrum Master | ModelSearchTest, task-board, Issues, ретроспектива, review |
+## Збірка та запуск
 
-## Запуск
-
-Потрібні JDK 17, Maven 3.9 (фактичний прогін на 3.10.2), Chrome, інтернет для першого завантаження залежностей і UI.
-Клонуйте командний репозиторій через GitHub → Code → HTTPS, відкрийте його корінь та виконайте:
+JDK 17, Maven 3.9+, Chrome, інтернет (залежності й demo), Python 3 для протоколу. З кореня репозиторію:
 
 ```bash
 cd docs/sprint4
 mvn -v
 mvn clean test
-```
-
-Maven-проєкт розташовано тут, у `docs/sprint4`, щоб не змінювати попередні спринти.
-`mvn clean test` запускає unit-тести, UI виключено тегом `ui`.
-Викладацький модуль v1 не виправлявся: падіння тестів на дефектах очікувані.
-
-```bash
-# Особистий набір Test Lead
+# Окремий клас
 mvn -Dtest=RatingAggregatorTest test
-# Лише UI, незалежно від відомих падінь unit-тестів
+# Лише UI
 mvn -DexcludedGroups=none -Dtest=AutorateUiTest test
-# Усі тести разом
+# Повний набір (unit + UI)
 mvn test -DexcludedGroups=none
+# Фінальна автоматизована фіксація unit, UI, повторного UI та інтеграційного прогону
+bash run-all.sh
 ```
 
-Звіти Surefire: `target/surefire-reports/` (`TEST-*.xml`, `*.txt`).
-Для запису реального підсумку unit-прогону (потрібен Python 3):
+JUnit 5.10.2, Selenium 4.21.0, Surefire 3.2.5. UI за замовчуванням виключено. `BUILD FAILURE` на підтверджених дефектах v1 очікуваний; помилки компіляції, інфраструктури або непов'язані невідповідності — окремі блокери. Не виправляти v1 та не підганяти assertions. Звіти Maven: `target/surefire-reports/`; історичні копії: `docs/evidence/surefire/`; новий доказ: `docs/evidence/final/` після скрипту.
 
-```bash
-bash run-unit.sh
-```
+Selenium IDE: відкрити `selenium-ide/autorate.side`, Run current test; експорт JUnit 4 у `selenium-ide/export/` поза src. Для видимого демо `mvn -DexcludedGroups=none -Dui.headless=false '-Dtest=AutorateUiTest#overallRatingOpensModelsTable' test`.
 
-Скрипт запускає Maven та оновлює `docs/surefire-summary.md` лише за наявності XML-звітів. Повертає код завершення Maven. `BUILD FAILURE` від assert/винятку модуля не означає помилку компіляції.
+## Автоматизація — досьє якості v4
 
-## Selenium IDE
+| Норматив (4 особи) | План | Факт коду / артефактів |
+|---|---:|---|
+| Авторські unit-методи | ≥16 | 22 (6+6+5+5) |
+| Unit на особу | ≥3 | 4/4 за наявними класами; авторство комітів підтвердити |
+| WebDriver | ≥6 | 6 методів у src/test; фактичний результат див. протокол |
+| Дефекти модуля | ≥4 Issues | 6 закладених дефектів + 1 контрактна розбіжність; статус трекера див. реєстр |
+| Selenium IDE | 1–2 | 1 сценарій та експорт |
 
-Відкрити `selenium-ide/autorate.side` у Selenium IDE, обрати сценарій і Run current test. Оригінальний Java-експорт у `selenium-ide/export/` (JUnit 4) збережено окремо від JUnit 5 Maven-набору.
-Для демонстрації видимого браузера у `AutorateUiTest.openBrowser()` тимчасово прибрати аргумент `--headless=new`, запустити `mvn -DexcludedGroups=none '-Dtest=AutorateUiTest#overallRatingOpensModelsTable' test`, після демо повернути аргумент. UI-стабільність потребує реального запуску.
+[Матриця BL і рецензентів](docs/coverage-matrix.md), [план](docs/coverage-plan.md), [UI-сценарії](docs/ui-scenarios.md), [поточний підсумок Surefire](docs/surefire-summary.md), [реєстр Issues](docs/github-issues.md), [review](docs/code-review.md), [дошка](docs/task-board.md), [ретро](docs/retro-sprint4.md).
 
-## Артефакти
+UI: TC-002 (LOGIN-UNKNOWN), TC-004 Popular Make, TC-005 колонки рейтингу, TC-006 логотип/опис/таблиця марки, TC-022 валідація форми, TC-019 пагінація без повторів. Обмеження піднаборів — у специфікації UI.
 
-- [План покриття](docs/coverage-plan.md)
-- [Протокол запуску](docs/surefire-summary.md)
-- [Картки розбіжностей RatingAggregator](docs/rating-defects.md)
-- [Зауваження Test Lead](docs/test-lead-review.md)
-- [Таблиця задач](docs/task-board.md), [ретроспектива](docs/retro-sprint4.md) — наявні файли команди.
+### Дефекти v1
 
-## Стан на основі наданого ZIP
+| ID | BL | Severity | Тест | Issue |
+|---|---|---|---|---|
+| MOD-RA-01 | BL-10 | Major | `RatingAggregatorTest#weightedAverageRoundsHalfUp` | ISSUE[MOD-RA-01] |
+| MOD-RA-02 | BL-20 / F-130 | Major | `RatingAggregatorTest#topNRequiresAtLeastFiveVotes; AutorateLytvynenkoTest#topNRespectsNonPositiveLimitAndMinVotes` | ISSUE[MOD-RA-02] |
+| MOD-RA-03 | BL-10 | Major | `RatingAggregatorTest#invalidVotesAreIgnored; AutorateLytvynenkoTest#averageIgnoresInvalidInputs` | ISSUE[MOD-RA-03] |
+| MOD-VV-01 | BL-30 | Major | `VoteValidatorTest#distinctUserModelPairIsAccepted` | ISSUE[MOD-VV-01] |
+| MOD-VV-02 | BL-40 | Major | `VoteValidatorTest#ratingBoundaries` | ISSUE[MOD-VV-02] |
+| MOD-MS-01 | BL-60 | Major | `ModelSearchTest#emptyOrBlankQueryReturnsEmptyList` | ISSUE[MOD-MS-01] |
+| MOD-MS-02 | BL-70 | Major | `AutorateLytvynenkoTest#sortByRatingDoesNotMutateInputList` | ISSUE[MOD-MS-02] |
 
-Після інтеграції наявних файлів: 16 авторських unit-методів (6 Томашук, 5 Литвиненко, 5 Соколов), плюс 3 методи ExampleTest; 4 UI-методи, 1 сценарій Selenium IDE. Норматив 4 осіб: ≥16 unit-методів, ≥3 на особу, ≥6 UI, ≥4 дефекти модуля, 1–2 IDE-сценарії. VoteValidatorTest, матриця аналітика та 2 UI-методи відсутні в ZIP; їх виконання, Issues, коміти і peer review не підтверджені. Наявні файли колег перенесено в Maven-структуру без зміни авторства або логіки. Оригінали в корені спринта можна видалити після узгодження з авторами.
+Повні описи з Priority, Environment, кроками, expected/actual — [issue-drafts](docs/issue-drafts.md). Реальні номери після публікації у `docs/issue-map.json`; `python3 scripts/link-issues.py` оновлює посилання в коді та документах.
 
-## Фактичний запуск 01.12.2026
+### Висновок про стан v1
 
-`mvn clean test`: 41 запуск, 28 passed, 9 failures, 4 errors, 0 skipped. Особистий клас Test Lead: 16 запусків, 9 passed, 3 failures, 4 errors. UI не запускалися в цьому прогоні. Деталі й аналіз — [протокол](docs/surefire-summary.md), [копії звітів](docs/evidence/surefire/).
+За попередніми фактичними звітами v1 не відповідає SRS 1.1 за округленням, порогом рейтингу, обробкою недопустимих голосів, валідацією дубліката та оцінки, порожнім пошуком і напрямом сортування. Тести залишаються регресійним набором Sprint 5. Це не означає, що новий код тестів уже виконано: актуальний підсумок, дата, команда, failure/Issue ID наведені у [Surefire](docs/surefire-summary.md). До підтвердження UI, трекера, незалежного review та інтеграційного запуску DoD не закрито.
+
+## Структура
+
+`src/main` — v1; `src/test` — єдина актуальна версія тестів; `selenium-ide` — сценарій та експорт; `docs` — досьє; `scripts` — формування звіту та прив'язка Issues. Не зберігати дублікати Java поза src/test, окрім експорту IDE.

@@ -25,38 +25,26 @@ class AutorateLytvynenkoTest {
         search = new ModelSearch();
     }
 
+    // MOD-RA-03 | ISSUE[MOD-RA-03]: invalid votes must be ignored (SRS 1.1).
     @Test
-    @DisplayName("BL-10: порожній список голосів дає 0.0, а некоректні бали/репутація кидають IllegalArgumentException")
-    void averageEmptyAndInvalidInputs() {
-        // Arrange
-        Vote invalidRating = new Vote("u1", "m1", 6, 1, "ok");
-        Vote invalidReputation = new Vote("u1", "m1", 4, 0, "ok");
-
-        // Act & Assert
-        assertEquals(0.0, aggregator.average(List.of()), 1e-9);
-        assertThrows(IllegalArgumentException.class, () -> aggregator.average(List.of(invalidRating)));
-        assertThrows(IllegalArgumentException.class, () -> aggregator.average(List.of(invalidReputation)));
+    @DisplayName("BL-10: недопустимі оцінки/репутація не змінюють середнє")
+    void averageIgnoresInvalidInputs() {
+        List<Vote> votes = List.of(new Vote("u1", "m1", 4, 2, ""),
+                new Vote("u2", "m1", 6, 1, ""), new Vote("u3", "m1", 4, 0, ""));
+        assertEquals(4.0, aggregator.average(votes), 1e-9);
     }
 
+    // MOD-RA-02 | ISSUE[MOD-RA-02]: minimum 5 votes in SRS 1.1, not the v1 constant.
     @Test
-    @DisplayName("BL-20: topN повертає порожній список при n <= 0 і відфільтровує моделі з голосами < MIN_VOTES")
+    @DisplayName("BL-20: topN відсіює 4 голоси, включає 5 і повертає порожньо при N <= 0")
     void topNRespectsNonPositiveLimitAndMinVotes() {
-        // Arrange
-        List<CarModel> models = List.of(
-                new CarModel("Porsche", "911", 4.9, RatingAggregator.MIN_VOTES),
-                new CarModel("Audi", "R8", 5.0, Math.max(0, RatingAggregator.MIN_VOTES - 1))
-        );
-
-        // Act
-        List<CarModel> zeroResult = aggregator.topN(models, 0);
-        List<CarModel> negativeResult = aggregator.topN(models, -2);
-        List<CarModel> validTop = aggregator.topN(models, 5);
-
+        CarModel qualifying = new CarModel("Porsche", "911", 4.9, 5);
+        CarModel below = new CarModel("Audi", "R8", 5.0, 4);
+        List<CarModel> models = List.of(below, qualifying);
         assertAll(
-                () -> assertTrue(zeroResult.isEmpty()),
-                () -> assertTrue(negativeResult.isEmpty()),
-                () -> assertEquals(1, validTop.size()),
-                () -> assertEquals("Porsche 911", validTop.get(0).fullName())
+                () -> assertEquals(List.of(), aggregator.topN(models, 0)),
+                () -> assertEquals(List.of(), aggregator.topN(models, -2)),
+                () -> assertEquals(List.of(qualifying), aggregator.topN(models, 5))
         );
     }
 
@@ -70,17 +58,19 @@ class AutorateLytvynenkoTest {
         List<String> errors = validator.validate(
                 "user-1",
                 "model-10",
-                5,
+                4,
                 tooLongComment,
                 List.of(previousVote)
         );
 
         assertAll(
+                () -> assertEquals(2, errors.size()),
                 () -> assertTrue(errors.contains("повторний голос")),
                 () -> assertTrue(errors.contains("коментар задовгий"))
         );
     }
 
+    // MOD-MS-02 | ISSUE[MOD-MS-02]: v1 sorts in ascending order.
     @Test
     @DisplayName("BL-70: sortByRating повертає новий відсортований список і не змінює вхідний список")
     void sortByRatingDoesNotMutateInputList() {
@@ -94,7 +84,7 @@ class AutorateLytvynenkoTest {
         assertAll(
                 () -> assertNotSame(original, sorted),
                 () -> assertEquals(List.of(low, high), original),
-                () -> assertEquals("M3", sorted.get(0).name())
+                () -> assertEquals(List.of(high, low), sorted)
         );
     }
 

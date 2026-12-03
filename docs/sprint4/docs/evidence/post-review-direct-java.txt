@@ -1,0 +1,9 @@
+Контрольний прямий запуск Java, не JUnit/Surefire. Компіляція javac --release 17, runtime JDK 21.0.12.1. Вихідний модуль v1 незмінний.
+MOD-RA-01 expected=3.8 actual=3.7
+MOD-RA-02 expected=[] actual=[CarModel[make=Audi, name=A6, rating=4.8, votes=4]]
+MOD-RA-03 expected=4.0 actual=java.lang.IllegalArgumentException: оцінка поза межами 1..5: 0
+MOD-VV-01 expected=[] actual=[повторний голос]
+MOD-VV-02 expected=[] actual=[оцінка поза межами 1..5]
+MOD-MS-01 expected=[] actual=[CarModel[make=Audi, name=A6, rating=4.8, votes=4], CarModel[make=BMW, name=M3, rating=4.9, votes=5]]
+MOD-MS-02 expected=[BMW M3, Audi A6] actual=[Audi A6, BMW M3]
+BL-60 Cyrillic expected=[ЗАЗ Славута] actual=[ЗАЗ Славута]

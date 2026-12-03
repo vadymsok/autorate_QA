@@ -23,7 +23,7 @@ class RatingAggregatorTest {
         aggregator = new RatingAggregator();
     }
 
-    // MOD-RA-01: округлення DOWN замість HALF_UP.
+    // MOD-RA-01 | ISSUE[MOD-RA-01]: округлення DOWN замість HALF_UP.
     @ParameterizedTest(name = "BL-10: ({0}×{1} + {2}×{3}) / сума ваг = {4}")
     @CsvSource({"1,1,5,3,4.0", "3,1,4,3,3.8", "5,1,4,3,4.3", "5,2,3,1,4.3"})
     @DisplayName("BL-10: зважене середнє та математичне округлення")
@@ -42,7 +42,7 @@ class RatingAggregatorTest {
                 () -> assertThrows(IllegalArgumentException.class, () -> aggregator.average(null)));
     }
 
-    // MOD-RA-03: SRS 1.1 вимагає ігнорувати недопустимі голоси; v1 кидає виняток.
+    // MOD-RA-03 | ISSUE[MOD-RA-03]: SRS 1.1 вимагає ігнорувати недопустимі голоси; v1 кидає виняток.
     @ParameterizedTest(name = "BL-10: некоректний голос {0}/{1} ігнорується")
     @CsvSource({"0,1", "6,1", "3,0", "3,4"})
     @DisplayName("BL-10: недопустимі оцінки та репутація не впливають на рейтинг")
@@ -53,7 +53,7 @@ class RatingAggregatorTest {
         assertEquals(4.0, actual, 1e-9);
     }
 
-    // MOD-RA-02: виправлена SRS 1.1 задає мінімум 5, v1 пропускає вже 4 голоси.
+    // MOD-RA-02 | ISSUE[MOD-RA-02]: виправлена SRS 1.1 задає мінімум 5, v1 пропускає вже 4 голоси.
     @ParameterizedTest(name = "BL-20: голосів {0}, у рейтингу = {1}")
     @CsvSource({"3,false", "4,false", "5,true", "6,true"})
     @DisplayName("BL-20: межа допуску до рейтингу — 5 голосів")

@@ -1,0 +1,11 @@
+{
+  "RatingAggregatorTest#weightedAverageRoundsHalfUp": "MOD-RA-01",
+  "RatingAggregatorTest#invalidVotesAreIgnored": "MOD-RA-03",
+  "RatingAggregatorTest#topNRequiresAtLeastFiveVotes": "MOD-RA-02",
+  "VoteValidatorTest#distinctUserModelPairIsAccepted": "MOD-VV-01",
+  "VoteValidatorTest#ratingBoundaries": "MOD-VV-02",
+  "ModelSearchTest#emptyOrBlankQueryReturnsEmptyList": "MOD-MS-01",
+  "AutorateLytvynenkoTest#averageIgnoresInvalidInputs": "MOD-RA-03",
+  "AutorateLytvynenkoTest#topNRespectsNonPositiveLimitAndMinVotes": "MOD-RA-02",
+  "AutorateLytvynenkoTest#sortByRatingDoesNotMutateInputList": "MOD-MS-02"
+}

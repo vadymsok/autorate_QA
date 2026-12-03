@@ -31,7 +31,7 @@ class VoteValidatorTest {
         assertEquals(List.of("повторний голос"), errors);
     }
 
-    // MOD-VV-01: v1 порівнює лише userId, ігноруючи modelId.
+    // MOD-VV-01 | ISSUE[MOD-VV-01]: v1 порівнює лише userId, ігноруючи modelId.
     @ParameterizedTest(name = "BL-30: user={0}, model={1} — нова пара дозволена")
     @CsvSource({"u1,m2", "u2,m1"})
     @DisplayName("BL-30: інша модель або інший користувач не є дублікатом")
@@ -41,7 +41,7 @@ class VoteValidatorTest {
         assertTrue(errors.isEmpty(), () -> "Неочікувані помилки: " + errors);
     }
 
-    // MOD-VV-02: v1 відхиляє допустиму верхню межу rating=5.
+    // MOD-VV-02 | ISSUE[MOD-VV-02]: v1 відхиляє допустиму верхню межу rating=5.
     @ParameterizedTest(name = "BL-40: оцінка {0}, допустима = {1}")
     @CsvSource({"0,false", "1,true", "4,true", "5,true", "6,false"})
     @DisplayName("BL-40: оцінка від 1 до 5 включно")

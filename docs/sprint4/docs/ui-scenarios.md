@@ -1,84 +1,14 @@
-# Специфікація UI-сценаріїв — Спринт 4
+# UI-сценарії Sprint 4
 
-**Test Analyst:** Арсен Тарасюк. **Реалізація:** Test Engineer Артем Литвиненко.  
-Джерела: [SRS 1.1](../../sprint2/SRS-1.1.md), [тест-кейси спринту 3](../../sprint3/test-cases.xlsx) (аркуш із TC-ID), [план покриття](coverage-plan.md), [AutorateUiTest.java](../src/test/java/ua/kpi/tzyapz/autorate/ui/AutorateUiTest.java).
+Джерело: `docs/sprint3/test-cases.xlsx`, аркуші Test cases та Data sets. Для всіх: Chrome, нова гостьова сесія, WebDriverWait, teardown quit(), без облікових секретів та без зміни даних каталогу. Поточна редакція не має підтвердженого live-прогону.
 
-Продукт: https://buggy.justtestit.org/. Chrome + Selenium WebDriver 4, JUnit 5, `@Tag("ui")`. Новий браузер для кожного тесту, закриття в `@AfterEach`; `WebDriverWait` для завантаження, URL, клікабельності та появи повідомлень. Не покладатися на фіксовані кількості голосів. Сценарії нижче — специфікація, не журнал проходження.
+| TC / вимога | Метод | Дії та очікування | Локатори | Межі |
+|---|---|---|---|---|
+| TC-002 / F-40 / GUI-30 | `invalidLoginShowsErrorMessage` | LOGIN-UNKNOWN: login b3_unknown_261116x, password Wrong!1234; Login; чекати Invalid username/password; Profile/Logout відсутні | name=login, name=password, button Login, .label-warning | LOGIN-EMPTY лишається окремим ручним піднабором; не заявляти весь TC Passed |
+| TC-004 / F-10 | `popularMakeOpensBrandModelsTable` | Прочитати картку Popular Make; перейти за посиланням; URL і назва відповідають картці; є опис | a[href^=/make/], ancestor .card, .card-header/h2/h3/h4, p | Дані марки динамічні; назву не хардкодити |
+| TC-005 / F-70 | `overallRatingOpensModelsTable` | Overall Rating; чекати рядки; перевірити Make, Model, Rank, Votes, Engine, Comments | a[href=/overall], table.cars tbody tr, thead th | Порожній заголовок фото не входить до 6 названих колонок |
+| TC-006 / F-60 | `makeDetailsHaveLogoAndColumns` | Popular Make; перевірити логотип завантажено, опис, Model, Rank, Votes, Comments | a[href^=/make/], .card img, p, table.cars thead th | Не фіксувати кількість голосів |
+| TC-022 / F-30 / GUI-20 / GUI-40 | `registrationFormValidationAndPageLoad` | Register; порожнє First Name після blur — червона межа, кнопка disabled; REG-VALID-UI — enabled; REG-MISMATCH — disabled; без submit | a[href=/register], id=username/firstName/lastName/password/confirmPassword, button Register | Перевірка клієнтської валідації, не створює акаунт |
+| TC-019 / F-10 / F-120 | `overallRatingPaginationHasNoDuplicates` | Overall Rating; прочитати моделі/ранги, послідовно перейти » на всі доступні сторінки, чекати зміни набору; перевірити відсутність повторів | table.cars tbody tr td, page X of Y, » | Не заявляти повноту прихованої БД |
 
-## 1. Зведення сценаріїв
-
-| UI-ID | Вимога | Зв'язок зі спринтом 3 | Метод WebDriver / стан |
-|---|---|---|---|
-| UI-01 | F-10 | передумова TC-004/005, окрема перевірка головної | `homePageDisplaysMainSections` — є, посилити assertions |
-| UI-02 | F-40, GUI-30 | TC-002, піднабір LOGIN-UNKNOWN | `invalidLoginShowsErrorMessage` — є, частковий |
-| UI-03 | F-70 (таблична частина) | TC-005 | `overallRatingOpensModelsTable` — є, частковий |
-| UI-04 | F-30, GUI-20 | TC-022, REG-MISMATCH | `registrationFormValidationAndPageLoad` — є, частковий |
-| UI-05 | F-10 | TC-004 | `popularMakeOpensMatchingMake` — запропоновано, відсутній |
-| UI-06 | F-50, S-20 (Logout) | TC-029 | `logoutDeniesGuestProfileAccess` — запропоновано, відсутній |
-
-UI-ID — локальні номери спринту 4, не номери TC попереднього спринту. Наявні @DisplayName використовують TC-01..TC-04; Test Engineer має додати правильні посилання на TC-002/005/022 тощо. Наявні локатори нижче взято з Java-коду, запропоновані позначено як такі; їх актуальність на сайті не підтверджена.
-
-## 2. Деталізація
-
-### UI-01 — головна сторінка та три блоки
-
-- Тип: позитивний, пріоритет Medium. Передумова: гостьова сесія.
-- Кроки: відкрити головну; дочекатися navbar і карток; перевірити заголовок та назви Popular Make, Popular Model, Overall Rating.
-- Локатори з коду: CSS `a.navbar-brand`, `.card`. Для назв — текст усередині карток (уточнити DOM).
-- Очікувано: на головній є три потрібні блоки F-10; не лише ≥3 довільних карток.
-- Поточний код перевіряє `title.contains("Buggy")` і `cards.size() >= 3`, але не назви блоків. Посилити при інтеграції.
-
-### UI-02 — відхилення неіснуючого логіна
-
-- Тип: негативний, High. Передумова: нова гостьова сесія, синтетичний логін.
-- Дані: `b3_unknown_261116x`, `Wrong!1234` (зі спринту 3; поточний код використовує `non_existent_user_qa`, `WrongPass123!`). За потреби сформувати новий синтетичний логін.
-- Кроки: ввести Login/Password; натиснути Login один раз; дочекатися повідомлення; перевірити, що авторизована панель не з'явилась.
-- Локатори з коду: name `login`, name `password`, CSS `button[type='submit']`, `.label-warning`. Для контролю Profile/Logout — текст посилання/кнопки (уточнити DOM).
-- Очікувано: повідомлення `Invalid username/password` поруч із формою; Profile/Logout відсутні; користувач залишився гостем.
-- Поточний код перевіряє лише видимість і непорожність повідомлення. Це не перевірка неправильного пароля для відомого акаунта (TC-001), не порожні поля LOGIN-EMPTY і не тест блокування після трьох спроб.
-
-### UI-03 — загальний рейтинг
-
-- Тип: позитивний, High. Передумова: гостьова сесія.
-- Кроки: натиснути Overall Rating; дочекатися `/overall` і рядків таблиці; прочитати заголовки стовпців.
-- Локатори з коду: CSS `a[href='/overall']`, `table.cars tbody tr`; запропоновано CSS `table.cars thead th` для заголовків.
-- Очікувано: таблиця містить рядки та стовпці Make, Model, Rank, Votes, Engine, Comments.
-- Поточний код перевіряє URL і непорожні рядки, але не заголовки. Посилити assertions. Інша частина F-70 про блокування акаунта тут не перевіряється.
-
-### UI-04 — неспівпадіння паролів при реєстрації
-
-- Тип: негативний, Medium. Передумова: нова гостьова сесія, унікальний синтетичний логін.
-- Дані: Login `qa_reg_` + 6 випадкових символів; First Name `Test`, Last Name `QA`; Password `B3Safe!2026`; Confirm Password `B3Other!2026`. Усі дані синтетичні.
-- Кроки: перейти на Register; заповнити всі п'ять полів; ввести різні паролі; дочекатися повідомлення та перевірити Register. Не надсилати форму.
-- Локатори з коду: CSS `a[href='/register']`, ID `username`, `firstName`, `lastName`, `password`, `confirmPassword`; XPath `//div[contains(text(),'Passwords do not match')]`, `//button[text()='Register']`.
-- Очікувано: неспівпадіння паролів не дозволяє реєстрацію; UI показує помилку та/або блокує Register. Поточний метод вимагає обидві ознаки; погодити точний UI-оракул при review. Не стверджувати серверний результат без submit.
-- Це піднабір REG-MISMATCH, не весь TC-022: REG-EMPTY та REG-VALID-UI залишаються окремими перевірками.
-
-### UI-05 — Popular Make відкриває відповідну марку
-
-- Тип: позитивний, Medium. Передумова: нова гостьова сесія.
-- Кроки: відкрити головну; знайти блок Popular Make, зберегти назву і href показаної марки; натиснути зображення; дочекатися маршруту `/make/` і назви/опису марки; порівняти дані з карткою.
-- Запропоновані локатори (перевірити через DevTools): CSS `.card`, всередині потрібного блоку `a[href^='/make/']`; заголовок/опис сторінки марки визначити за фактичним DOM. Не використовувати фіксовану назву марки, оскільки рейтинг змінюється.
-- Очікувано: відкрито саме показану марку, маршрут `/make/`, назва відповідає блоку. Наявність таблиці та логотипа — окремий TC-006.
-- Стан: відсутній метод; реалізувати `popularMakeOpensMatchingMake` у `AutorateUiTest`.
-
-### UI-06 — Logout і недоступність Profile гостю
-
-- Тип: позитивний для Logout / негативний для гостьового доступу, Medium. Передумова: власний чинний тестовий акаунт; логін/пароль із локальних змінних середовища, не з репозиторію.
-- Кроки: увійти власним тестовим акаунтом; дочекатися Profile/Logout; натиснути Logout; дочекатися Login/Register; відкрити `/profile`; після завершення завантаження перевірити, що приватна форма і авторизована панель недоступні.
-- Запропоновані локатори: `a[href='/profile']`, текст Logout, name `login`, `a[href='/register']`; локатор приватної форми/полів уточнити після огляду DOM. Почекати завершення редиректу або появи гостьової панелі, а не перевіряти відсутність форми до завантаження.
-- Очікувано: сеанс завершено, панель гостя відновлено, Profile недоступний у UI. Не стверджувати захист API або тайм-аут 30 хв.
-- Стан: відсутній метод; реалізувати `logoutDeniesGuestProfileAccess`. Без тестового акаунта позначити Blocked/Skipped з причиною, не Passed; не використовувати чужий акаунт.
-
-## 3. Запуск і критерії приймання
-
-З кореня репозиторію:
-
-```bash
-cd docs/sprint4
-mvn -DexcludedGroups=none -Dtest=AutorateUiTest test
-```
-
-Після додавання двох методів — 6 UI-методів з тегом `ui`, кожний незалежний. Виконати щонайменше два контрольні прогони; зберегти окремі XML/TXT Surefire для UI та відзначити нестабільність. Зовнішня недоступність demo або відсутні тестові дані — окремий статус, не доказ дефекту. Для наявного сценарію Selenium IDE відкрити [`autorate.side`](../selenium-ide/autorate.side) та прогнати окремо.
-
-Test Lead отримує фактичні результати, Test Engineer уточнює локатори та дописує UI-05/UI-06, Test Analyst звіряє assertions із вимогами. Ні фактичний UI-прогін, ні peer review цієї специфікації наразі не підтверджені.
+Запуск: `mvn -DexcludedGroups=none -Dtest=AutorateUiTest test`. Для видимого браузера: додати `-Dui.headless=false`. Підтвердити повторним UI-прогоном. Фактичні статуси — у [Surefire](surefire-summary.md).
