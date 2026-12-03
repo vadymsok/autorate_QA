@@ -1,6 +1,6 @@
 # Готові описи GitHub Issues
 
-Копіювати назву та блок опису окремо для кожної картки. Обрати/створити label `module`. Базове середовище факту: macOS ARM64, Java 17.0.21.1, Maven 3.10.2, JUnit 5.10.2, v1.0.0, звіти 01.12 та 03.12.2026 до правок. Для нового прогону додати актуальний SHA, ОС, версії та посилання на свіжий звіт.
+Копіювати назву та блок опису окремо для кожної картки. Обрати/створити label `module`. Базове середовище факту: macOS ARM64, Java 17.0.21.1, Maven 3.10.2, JUnit 5.10.2, v1.0.0, звіти 01.12 та 03.12.2026 до правок. Фінальний прогін 03.12.2026 підтверджено у [Surefire](surefire-summary.md), зокрема [combined](evidence/final/combined/). Git SHA не визначено; fingerprint зафіксовано.
 
 ## [MOD-RA-01] Округлення рейтингу вниз замість математичного
 
@@ -8,7 +8,7 @@
 **Severity:** Major  
 **Priority:** High  
 **Label:** module  
-**Environment:** autorate-module v1.0.0; SRS 1.1; macOS ARM64, JDK 17.0.21.1, Maven 3.10.2; історичні Surefire-звіти 01.12/03.12.2026; повторити на актуальному коміті.  
+**Environment:** autorate-module v1.0.0; SRS 1.1; macOS ARM64, JDK 17.0.21.1, Maven 3.10.2; фінальні Surefire-звіти 03.12.2026.  
 **Requirement:** BL-10  
 **Test:** `RatingAggregatorTest#weightedAverageRoundsHalfUp`  
 **Класифікація:** Закладений дефект
@@ -20,9 +20,9 @@
 
 **Expected:** 3.8.
 
-**Actual (попередній Surefire):** 3.7 (RoundingMode.DOWN).
+**Actual (фінальний Surefire):** 3.7 (RoundingMode.DOWN).
 
-**Evidence:** `docs/sprint4/docs/evidence/surefire/ua.kpi.tzyapz.autorate.RatingAggregatorTest.txt` (попередні факти; після прогону долучити актуальний звіт). Контрольне підтвердження після рев’ю: `docs/sprint4/docs/evidence/post-review-direct-java.txt`. Код: `docs/sprint4/src/test/java/ua/kpi/tzyapz/autorate/RatingAggregatorTest.java`.
+**Evidence:** `docs/sprint4/docs/evidence/final/combined/ua.kpi.tzyapz.autorate.RatingAggregatorTest.txt` (фінальний прогін 03.12.2026). Контрольне підтвердження після рев’ю: `docs/sprint4/docs/evidence/post-review-direct-java.txt`. Код: `docs/sprint4/src/test/java/ua/kpi/tzyapz/autorate/RatingAggregatorTest.java`.
 
 **Acceptance:** після виправлення модуля тест проходить без послаблення очікувань. До Sprint 5 залишити тест червоним, звіт відкритим.
 
@@ -35,7 +35,7 @@
 **Severity:** Major  
 **Priority:** High  
 **Label:** module  
-**Environment:** autorate-module v1.0.0; SRS 1.1; macOS ARM64, JDK 17.0.21.1, Maven 3.10.2; історичні Surefire-звіти 01.12/03.12.2026; повторити на актуальному коміті.  
+**Environment:** autorate-module v1.0.0; SRS 1.1; macOS ARM64, JDK 17.0.21.1, Maven 3.10.2; фінальні Surefire-звіти 03.12.2026.  
 **Requirement:** BL-20 / F-130  
 **Test:** `RatingAggregatorTest#topNRequiresAtLeastFiveVotes; AutorateLytvynenkoTest#topNRespectsNonPositiveLimitAndMinVotes`  
 **Класифікація:** Закладений дефект порогу; oracle SRS 1.1
@@ -47,9 +47,9 @@
 
 **Expected:** [] (мінімум 5 голосів за SRS 1.1).
 
-**Actual (попередній Surefire):** [Audi A6] (фільтр votes > 3).
+**Actual (фінальний Surefire):** [Audi A6] (фільтр votes > 3).
 
-**Evidence:** `docs/sprint4/docs/evidence/surefire/ua.kpi.tzyapz.autorate.RatingAggregatorTest.txt` (попередні факти; після прогону долучити актуальний звіт). Контрольне підтвердження після рев’ю: `docs/sprint4/docs/evidence/post-review-direct-java.txt`. Код: `docs/sprint4/src/test/java/ua/kpi/tzyapz/autorate/RatingAggregatorTest.java`.
+**Evidence:** `docs/sprint4/docs/evidence/final/combined/ua.kpi.tzyapz.autorate.RatingAggregatorTest.txt` (фінальний прогін 03.12.2026). Контрольне підтвердження після рев’ю: `docs/sprint4/docs/evidence/post-review-direct-java.txt`. Код: `docs/sprint4/src/test/java/ua/kpi/tzyapz/autorate/RatingAggregatorTest.java`.
 
 **Acceptance:** після виправлення модуля тест проходить без послаблення очікувань. До Sprint 5 залишити тест червоним, звіт відкритим.
 
@@ -62,7 +62,7 @@
 **Severity:** Major  
 **Priority:** High  
 **Label:** module  
-**Environment:** autorate-module v1.0.0; SRS 1.1; macOS ARM64, JDK 17.0.21.1, Maven 3.10.2; історичні Surefire-звіти 01.12/03.12.2026; повторити на актуальному коміті.  
+**Environment:** autorate-module v1.0.0; SRS 1.1; macOS ARM64, JDK 17.0.21.1, Maven 3.10.2; фінальні Surefire-звіти 03.12.2026.  
 **Requirement:** BL-10  
 **Test:** `RatingAggregatorTest#invalidVotesAreIgnored; AutorateLytvynenkoTest#averageIgnoresInvalidInputs`  
 **Класифікація:** Додаткова розбіжність між v1 та SRS 1.1, не рахувати як окремий закладений дефект
@@ -74,9 +74,9 @@
 
 **Expected:** 4.0, недопустимий голос ігнорується.
 
-**Actual (попередній Surefire):** IllegalArgumentException.
+**Actual (фінальний Surefire):** IllegalArgumentException.
 
-**Evidence:** `docs/sprint4/docs/evidence/surefire/ua.kpi.tzyapz.autorate.RatingAggregatorTest.txt` (попередні факти; після прогону долучити актуальний звіт). Контрольне підтвердження після рев’ю: `docs/sprint4/docs/evidence/post-review-direct-java.txt`. Код: `docs/sprint4/src/test/java/ua/kpi/tzyapz/autorate/RatingAggregatorTest.java`.
+**Evidence:** `docs/sprint4/docs/evidence/final/combined/ua.kpi.tzyapz.autorate.RatingAggregatorTest.txt` (фінальний прогін 03.12.2026). Контрольне підтвердження після рев’ю: `docs/sprint4/docs/evidence/post-review-direct-java.txt`. Код: `docs/sprint4/src/test/java/ua/kpi/tzyapz/autorate/RatingAggregatorTest.java`.
 
 **Acceptance:** після виправлення модуля тест проходить без послаблення очікувань. До Sprint 5 залишити тест червоним, звіт відкритим.
 
@@ -89,7 +89,7 @@
 **Severity:** Major  
 **Priority:** High  
 **Label:** module  
-**Environment:** autorate-module v1.0.0; SRS 1.1; macOS ARM64, JDK 17.0.21.1, Maven 3.10.2; історичні Surefire-звіти 01.12/03.12.2026; повторити на актуальному коміті.  
+**Environment:** autorate-module v1.0.0; SRS 1.1; macOS ARM64, JDK 17.0.21.1, Maven 3.10.2; фінальні Surefire-звіти 03.12.2026.  
 **Requirement:** BL-30  
 **Test:** `VoteValidatorTest#distinctUserModelPairIsAccepted`  
 **Класифікація:** Закладений дефект
@@ -101,9 +101,9 @@
 
 **Expected:** [].
 
-**Actual (попередній Surefire):** [повторний голос].
+**Actual (фінальний Surefire):** [повторний голос].
 
-**Evidence:** `docs/sprint4/docs/evidence/surefire/ua.kpi.tzyapz.autorate.VoteValidatorTest.txt` (попередні факти; після прогону долучити актуальний звіт). Контрольне підтвердження після рев’ю: `docs/sprint4/docs/evidence/post-review-direct-java.txt`. Код: `docs/sprint4/src/test/java/ua/kpi/tzyapz/autorate/VoteValidatorTest.java`.
+**Evidence:** `docs/sprint4/docs/evidence/final/combined/ua.kpi.tzyapz.autorate.VoteValidatorTest.txt` (фінальний прогін 03.12.2026). Контрольне підтвердження після рев’ю: `docs/sprint4/docs/evidence/post-review-direct-java.txt`. Код: `docs/sprint4/src/test/java/ua/kpi/tzyapz/autorate/VoteValidatorTest.java`.
 
 **Acceptance:** після виправлення модуля тест проходить без послаблення очікувань. До Sprint 5 залишити тест червоним, звіт відкритим.
 
@@ -116,7 +116,7 @@
 **Severity:** Major  
 **Priority:** High  
 **Label:** module  
-**Environment:** autorate-module v1.0.0; SRS 1.1; macOS ARM64, JDK 17.0.21.1, Maven 3.10.2; історичні Surefire-звіти 01.12/03.12.2026; повторити на актуальному коміті.  
+**Environment:** autorate-module v1.0.0; SRS 1.1; macOS ARM64, JDK 17.0.21.1, Maven 3.10.2; фінальні Surefire-звіти 03.12.2026.  
 **Requirement:** BL-40  
 **Test:** `VoteValidatorTest#ratingBoundaries`  
 **Класифікація:** Закладений дефект
@@ -128,22 +128,22 @@
 
 **Expected:** [].
 
-**Actual (попередній Surefire):** [оцінка поза межами 1..5].
+**Actual (фінальний Surefire):** [оцінка поза межами 1..5].
 
-**Evidence:** `docs/sprint4/docs/evidence/surefire/ua.kpi.tzyapz.autorate.VoteValidatorTest.txt` (попередні факти; після прогону долучити актуальний звіт). Контрольне підтвердження після рев’ю: `docs/sprint4/docs/evidence/post-review-direct-java.txt`. Код: `docs/sprint4/src/test/java/ua/kpi/tzyapz/autorate/VoteValidatorTest.java`.
+**Evidence:** `docs/sprint4/docs/evidence/final/combined/ua.kpi.tzyapz.autorate.VoteValidatorTest.txt` (фінальний прогін 03.12.2026). Контрольне підтвердження після рев’ю: `docs/sprint4/docs/evidence/post-review-direct-java.txt`. Код: `docs/sprint4/src/test/java/ua/kpi/tzyapz/autorate/VoteValidatorTest.java`.
 
 **Acceptance:** після виправлення модуля тест проходить без послаблення очікувань. До Sprint 5 залишити тест червоним, звіт відкритим.
 
 **Review:** заповнює Scrum Master після фактичного перегляду.
 
 
-## [MOD-MS-01] Порожній або пробільний запит повертає каталог
+## [MOD-MS-01] Порожній, пробільний або null-запит повертає каталог
 
 **ID:** MOD-MS-01  
 **Severity:** Major  
 **Priority:** High  
 **Label:** module  
-**Environment:** autorate-module v1.0.0; SRS 1.1; macOS ARM64, JDK 17.0.21.1, Maven 3.10.2; історичні Surefire-звіти 01.12/03.12.2026; повторити на актуальному коміті.  
+**Environment:** autorate-module v1.0.0; SRS 1.1; macOS ARM64, JDK 17.0.21.1, Maven 3.10.2; фінальні Surefire-звіти 03.12.2026.  
 **Requirement:** BL-60  
 **Test:** `ModelSearchTest#emptyOrBlankQueryReturnsEmptyList`  
 **Класифікація:** Закладений дефект; null → IllegalArgumentException за §5; та сама гілка v1, не окремий дефект
@@ -155,9 +155,9 @@
 
 **Expected:** [] для порожнього/пробільного; IllegalArgumentException для null за загальним контрактом §5.
 
-**Actual (попередній Surefire):** Усі моделі каталогу (4 у попередньому прогоні).
+**Actual (фінальний Surefire):** Усі 5 моделей каталогу для порожнього, пробільного та null-запиту; для null виняток не виникає.
 
-**Evidence:** `docs/sprint4/docs/evidence/surefire/ua.kpi.tzyapz.autorate.ModelSearchTest.txt` (попередні факти; після прогону долучити актуальний звіт). Контрольне підтвердження після рев’ю: `docs/sprint4/docs/evidence/post-review-direct-java.txt`. Код: `docs/sprint4/src/test/java/ua/kpi/tzyapz/autorate/ModelSearchTest.java`.
+**Evidence:** `docs/sprint4/docs/evidence/final/combined/ua.kpi.tzyapz.autorate.ModelSearchTest.txt` (фінальний прогін 03.12.2026). Контрольне підтвердження після рев’ю: `docs/sprint4/docs/evidence/post-review-direct-java.txt`. Код: `docs/sprint4/src/test/java/ua/kpi/tzyapz/autorate/ModelSearchTest.java`.
 
 **Acceptance:** після виправлення модуля тест проходить без послаблення очікувань. До Sprint 5 залишити тест червоним, звіт відкритим.
 
@@ -170,7 +170,7 @@
 **Severity:** Major  
 **Priority:** High  
 **Label:** module  
-**Environment:** autorate-module v1.0.0; SRS 1.1; macOS ARM64, JDK 17.0.21.1, Maven 3.10.2; історичні Surefire-звіти 01.12/03.12.2026; повторити на актуальному коміті.  
+**Environment:** autorate-module v1.0.0; SRS 1.1; macOS ARM64, JDK 17.0.21.1, Maven 3.10.2; фінальні Surefire-звіти 03.12.2026.  
 **Requirement:** BL-70  
 **Test:** `AutorateLytvynenkoTest#sortByRatingDoesNotMutateInputList`  
 **Класифікація:** Закладений дефект
@@ -182,9 +182,9 @@
 
 **Expected:** [BMW M3, Skoda Octavia], вхід без змін.
 
-**Actual (попередній Surefire):** [Skoda Octavia, BMW M3].
+**Actual (фінальний Surefire):** [Skoda Octavia, BMW M3].
 
-**Evidence:** `docs/sprint4/docs/evidence/surefire/ua.kpi.tzyapz.autorate.AutorateLytvynenkoTest.txt` (попередні факти; після прогону долучити актуальний звіт). Контрольне підтвердження після рев’ю: `docs/sprint4/docs/evidence/post-review-direct-java.txt`. Код: `docs/sprint4/src/test/java/ua/kpi/tzyapz/autorate/AutorateLytvynenkoTest.java`.
+**Evidence:** `docs/sprint4/docs/evidence/final/combined/ua.kpi.tzyapz.autorate.AutorateLytvynenkoTest.txt` (фінальний прогін 03.12.2026). Контрольне підтвердження після рев’ю: `docs/sprint4/docs/evidence/post-review-direct-java.txt`. Код: `docs/sprint4/src/test/java/ua/kpi/tzyapz/autorate/AutorateLytvynenkoTest.java`.
 
 **Acceptance:** після виправлення модуля тест проходить без послаблення очікувань. До Sprint 5 залишити тест червоним, звіт відкритим.
 

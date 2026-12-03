@@ -1,0 +1,10 @@
+{
+  "started_utc": "2026-12-03T16:40:04Z",
+  "finished_utc": "2026-12-03T16:41:09.085393+00:00",
+  "command": "mvn -B -ntp -DexcludedGroups=none -Dtest=AutorateUiTest test",
+  "exit": 0,
+  "maven": "Apache Maven 3.10.2 (61b8bc355f4c4325463c22aa9afe4e7811a290f8)\nMaven home: /opt/homebrew/Cellar/maven/3.10.2/libexec\nJava version: 17.0.21.1, vendor: Homebrew, runtime: /opt/homebrew/Cellar/openjdk@17/17.0.21.1/libexec/openjdk.jdk/Contents/Home\nDefault locale: uk_UA, platform encoding: UTF-8, time zone: Europe/Kyiv\nOS name: \"mac os x\", version: \"27.2.1\", arch: \"aarch64\", family: \"mac\"",
+  "fingerprint": "00c2c76ac4f4090ad47d40bbc4c44384781b0e550935562aa9fc4eb6091b2fba",
+  "git_sha": "не визначено",
+  "git_status": "не визначено"
+}

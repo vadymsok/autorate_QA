@@ -25,7 +25,7 @@ class AutorateLytvynenkoTest {
         search = new ModelSearch();
     }
 
-    // MOD-RA-03 | ISSUE[MOD-RA-03]: invalid votes must be ignored (SRS 1.1).
+    // MOD-RA-03 | ISSUE[MOD-RA-03] (#4): invalid votes must be ignored (SRS 1.1).
     @Test
     @DisplayName("BL-10: недопустимі оцінки/репутація не змінюють середнє")
     void averageIgnoresInvalidInputs() {
@@ -34,7 +34,7 @@ class AutorateLytvynenkoTest {
         assertEquals(4.0, aggregator.average(votes), 1e-9);
     }
 
-    // MOD-RA-02 | ISSUE[MOD-RA-02]: minimum 5 votes in SRS 1.1, not the v1 constant.
+    // MOD-RA-02 | ISSUE[MOD-RA-02] (#1): minimum 5 votes in SRS 1.1, not the v1 constant.
     @Test
     @DisplayName("BL-20: topN відсіює 4 голоси, включає 5 і повертає порожньо при N <= 0")
     void topNRespectsNonPositiveLimitAndMinVotes() {
@@ -70,7 +70,7 @@ class AutorateLytvynenkoTest {
         );
     }
 
-    // MOD-MS-02 | ISSUE[MOD-MS-02]: v1 sorts in ascending order.
+    // MOD-MS-02 | ISSUE[MOD-MS-02] (#2): v1 sorts in ascending order.
     @Test
     @DisplayName("BL-70: sortByRating повертає новий відсортований список і не змінює вхідний список")
     void sortByRatingDoesNotMutateInputList() {

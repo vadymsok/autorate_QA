@@ -49,19 +49,19 @@ UI: TC-002 (LOGIN-UNKNOWN), TC-004 Popular Make, TC-005 колонки рейт�
 
 | ID | BL | Severity | Тест | Issue |
 |---|---|---|---|---|
-| MOD-RA-01 | BL-10 | Major | `RatingAggregatorTest#weightedAverageRoundsHalfUp` | ISSUE[MOD-RA-01] |
-| MOD-RA-02 | BL-20 / F-130 | Major | `RatingAggregatorTest#topNRequiresAtLeastFiveVotes; AutorateLytvynenkoTest#topNRespectsNonPositiveLimitAndMinVotes` | ISSUE[MOD-RA-02] |
-| MOD-RA-03 | BL-10 | Major | `RatingAggregatorTest#invalidVotesAreIgnored; AutorateLytvynenkoTest#averageIgnoresInvalidInputs` | ISSUE[MOD-RA-03] |
-| MOD-VV-01 | BL-30 | Major | `VoteValidatorTest#distinctUserModelPairIsAccepted` | ISSUE[MOD-VV-01] |
-| MOD-VV-02 | BL-40 | Major | `VoteValidatorTest#ratingBoundaries` | ISSUE[MOD-VV-02] |
-| MOD-MS-01 | BL-60 | Major | `ModelSearchTest#emptyOrBlankQueryReturnsEmptyList` | ISSUE[MOD-MS-01] |
-| MOD-MS-02 | BL-70 | Major | `AutorateLytvynenkoTest#sortByRatingDoesNotMutateInputList` | ISSUE[MOD-MS-02] |
+| MOD-RA-01 | BL-10 | Major | `RatingAggregatorTest#weightedAverageRoundsHalfUp` | ISSUE[MOD-RA-01] (#3) |
+| MOD-RA-02 | BL-20 / F-130 | Major | `RatingAggregatorTest#topNRequiresAtLeastFiveVotes; AutorateLytvynenkoTest#topNRespectsNonPositiveLimitAndMinVotes` | ISSUE[MOD-RA-02] (#1) |
+| MOD-RA-03 | BL-10 | Major | `RatingAggregatorTest#invalidVotesAreIgnored; AutorateLytvynenkoTest#averageIgnoresInvalidInputs` | ISSUE[MOD-RA-03] (#4) |
+| MOD-VV-01 | BL-30 | Major | `VoteValidatorTest#distinctUserModelPairIsAccepted` | ISSUE[MOD-VV-01] (#5) |
+| MOD-VV-02 | BL-40 | Major | `VoteValidatorTest#ratingBoundaries` | ISSUE[MOD-VV-02] (#6) |
+| MOD-MS-01 | BL-60 | Major | `ModelSearchTest#emptyOrBlankQueryReturnsEmptyList` | ISSUE[MOD-MS-01] (#7) |
+| MOD-MS-02 | BL-70 | Major | `AutorateLytvynenkoTest#sortByRatingDoesNotMutateInputList` | ISSUE[MOD-MS-02] (#2) |
 
 Повні описи з Priority, Environment, кроками, expected/actual — [issue-drafts](docs/issue-drafts.md). Реальні номери після публікації у `docs/issue-map.json`; `python3 scripts/link-issues.py` оновлює посилання в коді та документах.
 
 ### Висновок про стан v1
 
-За попередніми фактичними звітами v1 не відповідає SRS 1.1 за округленням, порогом рейтингу, обробкою недопустимих голосів, валідацією дубліката та оцінки, порожнім пошуком і напрямом сортування. Тести залишаються регресійним набором Sprint 5. Це не означає, що новий код тестів уже виконано: актуальний підсумок, дата, команда, failure/Issue ID наведені у [Surefire](docs/surefire-summary.md). До підтвердження UI, трекера, незалежного review та інтеграційного запуску DoD не закрито.
+За фінальним фактичним прогоном 03.12.2026 v1 не відповідає SRS 1.1 за округленням, порогом рейтингу, обробкою недопустимих голосів, валідацією дубліката та оцінки, порожнім пошуком і напрямом сортування. Тести залишаються регресійним набором Sprint 5. Фінальний unit-прогін: 63 запуски, 47 Passed, 11 Failures, 5 Errors, 0 Skipped. Обидва окремі UI-прогони: 6/6 Passed кожен; об’єднаний прогін: 69 запусків, 53 Passed, 11 Failures, 5 Errors, 0 Skipped, зокрема UI 6/6. Усі 16 невдалих запусків співвіднесено із сімома відкритими дефектами v1 за реєстром. Підтвердження: [Surefire](docs/surefire-summary.md), [XML/TXT, логи та метадані](docs/evidence/final/). Fingerprint усіх чотирьох прогонів відповідає наданому коду; Git SHA не визначено, бо запуск виконано з розпакованого ZIP. Незалежний review, перевірка опублікованих Issues і командне ретро/демо залишаються до підтвердження.
 
 ## Структура
 

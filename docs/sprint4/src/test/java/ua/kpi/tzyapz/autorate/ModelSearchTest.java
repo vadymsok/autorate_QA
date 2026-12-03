@@ -54,7 +54,7 @@ class ModelSearchTest {
               () -> assertEquals(expected, found));
 }
 
-// MOD-MS-01 | ISSUE[MOD-MS-01]: v1 returns the catalog for a blank query.
+// MOD-MS-01 | ISSUE[MOD-MS-01] (#7): v1 returns the catalog for a blank query.
 @ParameterizedTest(name = "BL-60 / §5: blank → []; null → IAE [{index}]")
 @NullAndEmptySource
 @ValueSource(strings = {"   ", "\t"})
