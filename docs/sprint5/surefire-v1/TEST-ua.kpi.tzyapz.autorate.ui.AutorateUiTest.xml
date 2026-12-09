@@ -1,0 +1,45 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="ua.kpi.tzyapz.autorate.ui.AutorateUiTest" time="64.052" tests="6" errors="0" skipped="0" failures="0">
+  <testcase name="overallRatingOpensModelsTable" classname="ua.kpi.tzyapz.autorate.ui.AutorateUiTest" time="10.054">
+    <system-err>груд. 03, 2026 6:42:04 ПП org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find CDP implementation matching 158
+груд. 03, 2026 6:42:04 ПП org.openqa.selenium.chromium.ChromiumDriver lambda$new$5
+WARNING: Unable to find version of CDP to use for 158.0.8127.89. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.21.0` where the version ("v86") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.
+</system-err>
+  </testcase>
+  <testcase name="registrationFormValidationAndPageLoad" classname="ua.kpi.tzyapz.autorate.ui.AutorateUiTest" time="2.829">
+    <system-err>груд. 03, 2026 6:42:14 ПП org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find CDP implementation matching 158
+груд. 03, 2026 6:42:14 ПП org.openqa.selenium.chromium.ChromiumDriver lambda$new$5
+WARNING: Unable to find version of CDP to use for 158.0.8127.89. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.21.0` where the version ("v86") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.
+</system-err>
+  </testcase>
+  <testcase name="overallRatingPaginationHasNoDuplicates" classname="ua.kpi.tzyapz.autorate.ui.AutorateUiTest" time="29.667">
+    <system-err>груд. 03, 2026 6:42:17 ПП org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find CDP implementation matching 158
+груд. 03, 2026 6:42:17 ПП org.openqa.selenium.chromium.ChromiumDriver lambda$new$5
+WARNING: Unable to find version of CDP to use for 158.0.8127.89. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.21.0` where the version ("v86") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.
+</system-err>
+  </testcase>
+  <testcase name="makeDetailsHaveLogoAndColumns" classname="ua.kpi.tzyapz.autorate.ui.AutorateUiTest" time="8.218">
+    <system-err>груд. 03, 2026 6:42:46 ПП org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find CDP implementation matching 158
+груд. 03, 2026 6:42:46 ПП org.openqa.selenium.chromium.ChromiumDriver lambda$new$5
+WARNING: Unable to find version of CDP to use for 158.0.8127.89. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.21.0` where the version ("v86") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.
+</system-err>
+  </testcase>
+  <testcase name="invalidLoginShowsErrorMessage" classname="ua.kpi.tzyapz.autorate.ui.AutorateUiTest" time="4.285">
+    <system-err>груд. 03, 2026 6:42:54 ПП org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find CDP implementation matching 158
+груд. 03, 2026 6:42:54 ПП org.openqa.selenium.chromium.ChromiumDriver lambda$new$5
+WARNING: Unable to find version of CDP to use for 158.0.8127.89. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.21.0` where the version ("v86") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.
+</system-err>
+  </testcase>
+  <testcase name="popularMakeOpensBrandModelsTable" classname="ua.kpi.tzyapz.autorate.ui.AutorateUiTest" time="8.984">
+    <system-err>груд. 03, 2026 6:42:59 ПП org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find CDP implementation matching 158
+груд. 03, 2026 6:42:59 ПП org.openqa.selenium.chromium.ChromiumDriver lambda$new$5
+WARNING: Unable to find version of CDP to use for 158.0.8127.89. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.21.0` where the version ("v86") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.
+</system-err>
+  </testcase>
+</testsuite>
