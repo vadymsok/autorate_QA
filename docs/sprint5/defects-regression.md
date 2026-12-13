@@ -29,9 +29,9 @@
 
 Чотири модульні дефекти — кандидати на Closed після погодження Test Lead; три залишаються Open. Фактичні статуси GitHub цим документом не змінено. Для 10 demo-дефектів ретест Not Run.
 
-## 2. REG-001 — регресія BL-80
+## 2. REG-001 — регресія v2, BL-80
 
-- [Issue #8](https://github.com/vadymsok/autorate_QA/issues/8) — New / Open за скріншотом створення.
+- [Issue #8](https://github.com/vadymsok/autorate_QA/issues/8) — Open за рев’ю викладача 13.12.2026.
 - Severity: Major; Priority: P2 (пропозиція, до тріажу).
 - Середовище: macOS 26.3.1 ARM64, Java 17.0.21.1, Maven 3.10.2, JUnit 5.10.2.
 - Кроки: у робочій копії модуля v2 із тестами Sprint 4 виконати `mvn -B -ntp clean test`; перевірити тести BL-80.
@@ -61,3 +61,15 @@ BUG-102, BUG-104, BUG-110 — без погодженого oracle не пере
 Автоматизовані тести виконані 09.12.2026 до запланованого затвердження 10.12.2026; потрібне документоване рішення Test Lead щодо прийнятності прогонів. 30 ручних TC і SEC-S10-001 не виконано. Дозвіл на security scan та staging не підтверджено. GO не обґрунтовано. Потрібні фактичні ручні перевірки, тріаж P1–P3 та оновлення Issues.
 
 Джерела: `regression-log.xlsx`, `surefire-v1/`, `surefire-v2/`, `regression-plan.md`, `../sprint4/docs/github-issues.md`, `../sprint3/bug-reports.md`.
+
+## 5. Уточнені фактичні результати ретестів 09.12.2026
+Виконавець за журналом: Арсен Тарасюк.
+
+- #1 / BL-20: `topNRespectsNonPositiveLimitAndMinVotes` повертає [Audi R8 (4 голоси), Porsche 911 (5)] замість [Porsche 911 (5)]. `topNRequiresAtLeastFiveVotes[2]` повертає Audi A6 з 4 голосами замість порожнього списку. 2 Failed. Рекомендація Reopened.
+- #4 / BL-10: `invalidVotesAreIgnored[1..4]` — винятки «оцінка поза межами 1..5: 0/6» та «репутація поза межами 1..3: 0/4»; `averageIgnoresInvalidInputs` — виняток щодо оцінки 6. Очікувалося ігнорування невалідних голосів. 5 Errors. Рекомендація Reopened.
+- #7 / BL-60: `emptyOrBlankQueryReturnsEmptyList[1]` — IllegalArgumentException не виникає; [2..4] — отримано 5 моделей замість 0. 4 Failed. Рекомендація Reopened.
+
+Докази: [RatingAggregator](surefire-v2/TEST-ua.kpi.tzyapz.autorate.RatingAggregatorTest.xml), [Lytvynenko](surefire-v2/TEST-ua.kpi.tzyapz.autorate.AutorateLytvynenkoTest.xml), [ModelSearch](surefire-v2/TEST-ua.kpi.tzyapz.autorate.ModelSearchTest.xml). #2/#3/#5/#6 — Passed, кандидати Closed. За рев’ю 13.12 всі #1–#8 ще Open.
+
+## 6. Рецензія REG-001
+Документальна перевірка: заголовок «регресія v2», BL-80, expected/actual, 8 переходів, XML v1/v2 — наявні. Формальна позначка незалежного рецензента: ще не отримана. Артем має перевірити #8, опублікувати власний коментар з датою і додати його посилання сюди. Не підміняти людську рецензію цією звіркою.
